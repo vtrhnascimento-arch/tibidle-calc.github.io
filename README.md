@@ -26,8 +26,6 @@
     padding: 9px 10px; border: 1px solid #ccd2dc; border-radius: 8px;
     font-size: 16px; width: 100%; background: #fff; color: #1d1d1f;
   }
-  .check { display: flex; align-items: center; gap: 8px; margin: 4px 0 14px; }
-  .check input { width: 18px; height: 18px; }
   button {
     width: 100%; padding: 11px; border: none; border-radius: 8px;
     background: #3b6fd6; color: #fff; font-size: 16px; cursor: pointer;
@@ -69,20 +67,10 @@
         <input type="number" id="seg" value="19" min="0.1" step="0.1">
       </div>
     </div>
-    <div class="row">
-      <div class="f">
-        <label for="b1">Bônus 1 (%)</label>
-        <input type="number" id="b1" value="50" min="0">
-      </div>
-      <div class="f">
-        <label for="b2">Bônus 2 (%)</label>
-        <input type="number" id="b2" value="130" min="0">
-      </div>
+    <div class="f">
+      <label for="bonus">Bônus (%)</label>
+      <input type="number" id="bonus" value="130" min="0">
     </div>
-    <label class="check">
-      <input type="checkbox" id="mult">
-      Multiplicar os bônus (desmarcado = somar)
-    </label>
     <button id="calc">Calcular</button>
     <div class="out" id="out"></div>
   </div>
@@ -102,12 +90,12 @@
 
   function calc() {
     const tot = +$("tot").value, lote = +$("lote").value, seg = +$("seg").value;
-    const b1 = +$("b1").value, b2 = +$("b2").value;
+    const bonus = +$("bonus").value;
     if (!(tot > 0 && lote > 0 && seg > 0)) {
       $("out").innerHTML = '<p class="err">Preencha valores válidos.</p>';
       return;
     }
-    const mult = $("mult").checked ? (1 + b1 / 100) * (1 + b2 / 100) : 1 + (b1 + b2) / 100;
+    const mult = 1 + bonus / 100;
     const dur = tot * seg / lote / mult;
     endAt = new Date(Date.now() + dur * 1000);
 
@@ -154,4 +142,4 @@
   $("calc").onclick = calc;
 </script>
 </body>
-</html> 
+</html>
